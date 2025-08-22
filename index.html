@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interdimensional.ai — ChatGPT Enterprise Security & Governance FAQ</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-soft: #0f141b;
+      --card: #111720;
+      --text: #e6eef8;
+      --muted: #9fb3c8;
+      --accent: #7dd3fc; /* cyan-300 */
+      --accent-2: #a78bfa; /* violet-400 */
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+      --grid: 1344px; /* good 16:9 width for widescreen */
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, #1b2430 0%, transparent 60%), var(--bg);
+      overflow: hidden;
+    }
+    header.brand {
+      position: fixed; inset: 0 auto auto 0; padding: 14px 18px; z-index: 50;
+      font-weight: 600; letter-spacing: .3px; color: var(--muted);
+      display: flex; gap: 10px; align-items: center;
+      background: linear-gradient(180deg, rgba(17,23,32,.7), rgba(17,23,32,0));
+      backdrop-filter: blur(8px);
+      border-bottom-right-radius: 12px;
+    }
+    header.brand .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 20px var(--accent); }
+    header.brand .sub { font-weight: 500; color: var(--muted); opacity: .85; }
+
+    .deck { height: 100%; display: grid; place-items: center; }
+    .slide { width: min(var(--grid), 95vw); height: min(90vh, 60rem); background: linear-gradient(180deg, var(--card), var(--bg-soft)); border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: clamp(20px, 3vw, 44px); box-shadow: 0 30px 80px rgba(0,0,0,.4);
+      display: none; grid-template-rows: auto 1fr auto; gap: 16px;
+    }
+    .slide.active { display: grid; }
+    .slide h1 { font-size: clamp(28px, 3.6vw, 48px); margin: 0 0 8px; line-height: 1.1; }
+    .slide h2 { font-size: clamp(20px, 2.2vw, 28px); margin: 8px 0 4px; color: var(--accent); }
+    .slide h3 { font-size: clamp(16px, 1.6vw, 20px); margin: 10px 0 6px; color: var(--accent-2); }
+    .slide p, .slide li { font-size: clamp(14px, 1.2vw, 18px); line-height: 1.55; color: var(--text); }
+    .kicker { color: var(--muted); text-transform: uppercase; letter-spacing: .18em; font-size: .9rem; }
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+    .card { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); border-radius: 14px; padding: 14px 16px; }
+    .pill { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; font-size:.85rem; background: rgba(125, 211, 252, .08); border:1px solid rgba(125, 211, 252, .35); color: var(--accent); }
+    .muted { color: var(--muted); }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--bad); }
+
+    footer.nav { display:flex; justify-content:space-between; align-items:center; gap:10px; color: var(--muted); }
+    .controls { display:flex; gap:10px; align-items:center; }
+    .btn { user-select:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:10px 14px; border-radius:10px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); color: var(--text); }
+    .btn:active { transform: translateY(1px); }
+    .slide-num { font-variant-numeric: tabular-nums; }
+
+    /* Footnotes */
+    .footnote { font-size: .95rem; color: var(--muted); }
+    sup a { color: var(--accent); text-decoration: none; border-bottom: 1px dashed rgba(125,211,252,.4); }
+    .sources { columns: 2; column-gap: 24px; }
+    .sources li { break-inside: avoid; margin-bottom: 8px; }
+
+    /* Responsive tweaks */
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .col-6, .col-12 { grid-column: 1 / -1; }
+      .slide { height: auto; min-height: 88vh; overflow-y: auto; }
+      body { overflow: auto; }
+    }
+
+    /* Print to PDF */
+    @media print {
+      body { background: #fff; }
+      header.brand, footer.nav { display: none !important; }
+      .slide { display: block !important; height: auto; box-shadow: none; page-break-after: always; }
+      a { color: #0366d6; }
+    }
+  </style>
+</head>
+<body>
+  <header class="brand" title="Interdimensional.ai">
+    <span class="dot"></span>
+    <span>Interdimensional.ai</span>
+    <span class="sub">ChatGPT Enterprise — Security & Governance FAQ (Moelis)</span>
+  </header>
+
+  <main class="deck" id="deck">
+    <!-- 1. Title -->
+    <section class="slide active" data-title>
+      <div>
+        <div class="kicker">Briefing Deck · August 22, 2025</div>
+        <h1>Using ChatGPT Enterprise securely in regulated environments</h1>
+        <p class="muted">Answers to Moelis InfoSec questions on connectors, custom GPTs, templates, approvals, account merge, storage/governance, and retention. All claims footnoted with official OpenAI sources.</p>
+      </div>
+      <div class="grid">
+        <div class="col-6 card">
+          <h3>TL;DR risk posture</h3>
+          <ul>
+            <li><span class="ok">Connectors</span> are <em>off by default</em> for Enterprise/Edu (beta) and honor existing app permissions. Data from connectors isn’t used to train OpenAI models.<sup><a href="#s2">[2]</a><a href="#s3">[3]</a></sup></li>
+            <li><span class="ok">Custom connectors</span> (MCP) are admin‑controlled; use the same data protections. Treat them like any new integration and threat‑model per OWASP LLM guidance.<sup><a href="#s8">[8]</a><a href="#s7">[7]</a></sup></li>
+            <li><span class="ok">Custom GPTs</span> and chats can be migrated into an Enterprise workspace; memory is admin‑controllable.<sup><a href="#s15">[15]</a><a href="#s14">[14]</a></sup></li>
+            <li><span class="ok">Data</span> is encrypted at rest & in transit; residency options exist (US/EU/Asia, etc.).<sup><a href="#s21">[21]</a><a href="#s19">[19]</a><a href="#s20">[20]</a></sup></li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h3>What’s new / adoption</h3>
+          <ul>
+            <li>OpenAI has publicly named regulated customers (e.g., BCG, BBVA, Western & Southern). Morgan Stanley publicly details internal GPT‑4 deployments. (No public claim specifically about <em>connectors</em> usage by these firms.)<sup><a href="#s5">[5]</a><a href="#s6">[6]</a></sup></li>
+            <li>Deep Research adds built‑in <strong>citations</strong> in ChatGPT; APIs support citations via <code>file_search</code> annotations.<sup><a href="#s25">[25]</a><a href="#s24">[24]</a></sup></li>
+          </ul>
+        </div>
+      </div>
+      <footer class="nav">
+        <div class="controls">
+          <span class="pill">Use ← / → to navigate</span>
+          <button class="btn" data-prev aria-label="Previous slide">◀ Prev</button>
+          <button class="btn" data-next aria-label="Next slide">Next ▶</button>
+        </div>
+        <div class="slide-num">1 / <span id="total"></span></div>
+      </footer>
+    </section>
+
+    <!-- 2. OOTB Connectors: Risk & Controls -->
+    <section class="slide">
+      <h2>OOTB Connectors: risk & controls</h2>
+      <div class="grid">
+        <div class="col-6 card">
+          <h3>Security posture</h3>
+          <ul>
+            <li><strong>Default OFF</strong> for Enterprise/Edu; connectors are currently in <em>beta</em>.<sup><a href="#s2">[2]</a></sup></li>
+            <li>Admins choose which connectors are available; end‑users must <strong>authenticate</strong> with the third‑party app.<sup><a href="#s3">[3]</a><a href="#s1">[1]</a></sup></li>
+            <li>OpenAI <strong>does not train</strong> on business data accessed via connectors.<sup><a href="#s3">[3]</a></sup></li>
+            <li>Chat & deep‑research data is processed transiently; <em>synced</em> connector data may be <strong>indexed</strong> to speed answers (respects training settings).<sup><a href="#s4">[4]</a></sup></li>
+            <li>Connected apps are third‑party services—subject to their own terms/compliance scope.<sup><a href="#s2">[2]</a></sup></li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h3>Regulated usage reality</h3>
+          <ul>
+            <li>OpenAI lists regulated customers using ChatGPT Enterprise (e.g., <strong>BCG</strong>, <strong>BBVA</strong>, Western & Southern).<sup><a href="#s5">[5]</a></sup></li>
+            <li><strong>Morgan Stanley</strong> publicly documents GPT‑4 powered internal assistants for advisors (separate from public ChatGPT).<sup><a href="#s6">[6]</a></sup></li>
+            <li class="muted">Note: There’s <em>no official public disclosure</em> that these firms specifically use OpenAI’s <em>connectors</em> feature; treat any such claim as unconfirmed.
+          </ul>
+          <div class="footnote">Risk to watch: <strong>prompt injection</strong> via files/URLs a connector can read; mitigate using allowlists, content sanitization, and least‑privilege scopes per OWASP LLM Top‑10.<sup><a href="#s7">[7]</a></sup></div>
+        </div>
+      </div>
+      <footer class="nav"><div class="controls"><button class="btn" data-prev>◀ Prev</button><button class="btn" data-next>Next ▶</button></div><div class="slide-num"></div></footer>
+    </section>
+
+    <!-- 3. Custom Connectors (MCP) -->
+    <section class="slide">
+      <h2>Custom connectors (MCP): security & deployment</h2>
+      <div class="grid">
+        <div class="col-6 card">
+          <h3>Availability & control</h3>
+          <ul>
+            <li>Custom connectors (Model Context Protocol) available for Pro, Team, Enterprise, Edu.<sup><a href="#s8">[8]</a></sup></li>
+            <li>In Enterprise/Edu, only <strong>owners/admins</strong> can add custom connectors for the workspace.<sup><a href="#s1">[1]</a></sup></li>
+            <li>Connector access follows the third‑party app’s native <strong>RBAC/permissions</strong>; data not used for training.<sup><a href="#s3">[3]</a></sup></li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h3>Threat model & mitigations</h3>
+          <ul>
+            <li>Map to OWASP LLM Top‑10: Prompt Injection, Insecure Output Handling, Supply‑chain, Data Poisoning.<sup><a href="#s7">[7]</a></sup></li>
+            <li>Mitigate with: strict scopes; URL/file <strong>allowlists</strong>; strip/normalize HTML; redact secrets; block internet egress in high‑risk GPTs; human‑in‑the‑loop for destructive ops.</li>
+            <li>Use <strong>Compliance API</strong> + SIEM to monitor connector usage patterns and anomalous access.<sup><a href="#s23">[23]</a></sup></li>
+          </ul>
+        </div>
+      </div>
+      <footer class="nav"><div class="controls"><button class="btn" data-prev>◀ Prev</button><button class="btn" data-next>Next ▶</button></div><div class="slide-num"></div></footer>
+    </section>
+
+    <!-- 4. Custom GPTs: migration & memory -->
+    <section class="slide">
+      <h2>Custom GPTs: migration, memory, and controls</h2>
+      <div class="grid">
+        <div class="col-6 card">
+          <h3>Migrating into Enterprise</h3>
+          <ul>
+            <li>When a user merges a personal workspace into Enterprise, <strong>chats, files, and custom GPTs</strong> move under org control; action is <em>permanent</em>.<sup><a href="#s15">[15]</a></sup></li>
+            <li><span class="muted">Edge case:</span> Official docs don’t enumerate every personal setting that transfers; test on a pilot account before broad migration.</li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h3>Memory</h3>
+          <ul>
+            <li>Memory is available to Enterprise; <strong>workspace owners can turn it on/off</strong> globally.<sup><a href="#s14">[14]</a></sup></li>
+            <li>Projects keep chats scoped (Enterprise: project chats can’t reference outside conversations). Useful to limit context bleed.<sup><a href="#s12">[12]</a></sup></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footnote">If a migration <em>fails mid‑stream</em>: there’s no public doc on partial‑state recovery. Best practice: export critical data beforehand; stage merges via SSO; verify results with Compliance API; and coordinate with OpenAI Support.
+      <sup><a href="#s27">[27]</a><a href="#s23">[23]</a></sup></div>
+      <footer class="nav"><div class="controls"><button class="btn" data-prev>◀ Prev</button><button class="btn" data-next>Next ▶</button></div><div class="slide-num"></div></footer>
+    </section>
+
+    <!-- 5. Templates as starting points -->
+    <section class="slide">
+      <h2>Templates: can they be a starting point?</h2>
+      <div class="grid">
+        <div class="col-12 card">
+          <ul>
+            <li><strong>Yes.</strong> ChatGPT Enterprise includes <em>shared chat templates</em> to build common workflows and standardize starters across teams.<sup><a href="#s11">[11]</a></sup></li>
+            <li>Operational tip: Pair templates with <strong>Projects</strong> to bind files/instructions for a given initiative (limits cross‑project context).<sup><a href="#s12">[12]</a></sup></li>
+            <li><strong>Custom GPTs</strong> can also serve as governed “templates” with instructions, knowledge, and actions—and admin visibility/controls.<sup><a href="#s9">[9]</a></sup></li>
+          </ul>
+        </div>
+      </div>
+      <footer class="nav"><div class="controls"><button class="btn" data-prev>◀ Prev</button><button class="btn" data-next>Next ▶</button></div><div class="slide-num"></div></footer>
+    </section>
+
+    <!-- 6. Approvals & CI/CD gating -->
+    <section class="slide">
+      <h2>Approvals: beyond “Owner Approve GPTs”</h2>
+      <div class="grid">
+        <div class="col-6 card">
+          <h3>What exists natively</h3>
+          <ul>
+            <li>Admins can control <strong>who can create/share GPTs</strong> and whether they can be published beyond the workspace.<sup><a href="#s10">[10]</a><a href="#s9">[9]</a></sup></li>
+            <li>Connectors are <strong>default‑off</strong>; enabling is an admin action. Some apps require <strong>IdP admin consent</strong> to connect.<sup><a href="#s2">[2]</a><a href="#s3">[3]</a></sup></li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h3>How to enforce dual‑auth CI/CD today</h3>
+          <ol>
+            <li>Store GPT specs (instructions, files list, actions schemas) in Git; require <strong>two‑person review</strong> for PR merges.</li>
+            <li>Restrict publish perms to a small admin group; import from Git only after approvals.</li>
+            <li>Use your IdP’s <strong>admin consent workflow</strong> for any new connector app scopes.<sup><a href="#s26a">[26a]</a></sup></li>
+            <li>Continuously monitor via <strong>Compliance API</strong> (GPT creations, usage metadata) into your SIEM for independent audit trails.<sup><a href="#s23">[23]</a></sup></li>
+          </ol>
+          <div class="muted">Note: A built‑in two‑person publish gate for GPTs has not been publicly documented; the above pattern achieves equivalent controls using your existing change‑management stack.</div>
+        </div>
+      </div>
+      <footer class="nav"><div class="controls"><button class="btn" data-prev>◀ Prev</button><button class="btn" data-next>Next ▶</button></div><div class="slide-num"></div></footer>
+    </section>
+
+    <!-- 7. Citations -->
+    <section class="slide">
+      <h2>Citations: how to guarantee verifiability</h2>
+      <div class="grid">
+        <div class="col-6 card">
+          <h3>Inside ChatGPT</h3>
+          <ul>
+            <li><strong>Deep Research</strong> mode outputs include <strong>citations/links</strong> by default.<sup><a href="#s25">[25]</a></sup></li>
+            <li>Connectors can sync/index sources; deep research can reference and cite across them.<sup><a href="#s26">[26]</a></sup></li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h3>Via API / your apps</h3>
+          <ul>
+            <li>Use <code>file_search</code> in the <strong>Responses API</strong>; responses include <em>annotations</em> you can render as footnotes with file/page pointers.<sup><a href="#s24">[24]</a></sup></li>
+            <li>To emulate OCR‑highlighted sourcing, store page coords/snippets alongside files and link annotations to exact locations in your DMS/PDF viewer.</li>
+          </ul>
+        </div>
+      </div>
+      <footer class="nav"><div class="controls"><button class="btn" data-prev>◀ Prev</button><button class="btn" data-next>Next ▶</button></div><div class="slide-num"></div></footer>
+    </section>
+
+    <!-- 8. Account merge + MFA edge cases -->
+    <section class="slide">
+      <h2>Account merge + MFA: data retention & failures</h2>
+      <div class="grid">
+        <div class="col-6 card">
+          <h3>What’s documented</h3>
+          <ul>
+            <li>Merge moves <strong>chats, files, custom GPTs</strong> from personal to Enterprise; it’s <strong>irreversible</strong>.<sup><a href="#s15">[15]</a></sup></li>
+            <li>SSO/SCIM available for Enterprise to enforce MFA and lifecycle mgmt.<sup><a href="#s27">[27]</a><a href="#s28">[28]</a></sup></li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h3>What isn’t documented (plan accordingly)</h3>
+          <ul>
+            <li>There’s no public doc on data “in‑flight” during an MFA failure. Practically, if authentication fails, the merge can’t proceed; treat merges as transactions that should be retried.</li>
+            <li>Mitigations: pre‑export critical artifacts; pilot on sample accounts; verify post‑merge via Compliance API; maintain support SLAs for remediation.<sup><a href="#s23">[23]</a></sup></li>
+          </ul>
+        </div>
+      </div>
+      <footer class="nav"><div class="controls"><button class="btn" data-prev>◀ Prev</button><button class="btn" data-next>Next ▶</button></div><div class="slide-num"></div></footer>
+    </section>
+
+    <!-- 9. File storage, access & residency -->
+    <section class="slide">
+      <h2>File storage, access & residency</h2>
+      <div class="grid">
+        <div class="col-6 card">
+          <h3>Where are files stored?</h3>
+          <ul>
+            <li>Enterprise/Edu can choose <strong>data residency</strong> regions (US, Europe, Japan, Canada, South Korea, Singapore, India).<sup><a href="#s19">[19]</a></sup></li>
+            <li>OpenAI encrypts data <strong>at rest (AES‑256)</strong> and <strong>in transit (TLS 1.2+)</strong>; SOC 2 audited controls.<sup><a href="#s21">[21]</a><a href="#s22a">[22a]</a></sup></li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h3>Who at OpenAI can access?</h3>
+          <ul>
+            <li>Access is limited to authorized staff for <em>engineering support, abuse investigation, or legal compliance</em>. Within your org, only end users see their chats; admins manage access and can use the Compliance API for logs.<sup><a href="#s21">[21]</a><a href="#s23">[23]</a></sup></li>
+          </ul>
+          <div class="footnote">For law enforcement requests, OpenAI’s policy is to notify users <em>unless prohibited by law</em>; legal holds preserve data separately under strict access.<sup><a href="#s22">[22]</a><a href="#s18">[18]</a></sup></div>
+        </div>
+      </div>
+      <footer class="nav"><div class="controls"><button class="btn" data-prev>◀ Prev</button><button class="btn" data-next>Next ▶</button></div><div class="slide-num"></div></footer>
+    </section>
+
+    <!-- 10. Deleted files, retention & notifications -->
+    <section class="slide">
+      <h2>Deleted files, retention & notifications</h2>
+      <div class="grid">
+        <div class="col-6 card">
+          <h3>Standard behavior</h3>
+          <ul>
+            <li>When you delete chats/files, OpenAI removes them after the retention window (typically <strong>within 30 days</strong>), unless required for <em>security or legal</em> reasons.<sup><a href="#s17">[17]</a></sup></li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h3>Legal holds</h3>
+          <ul>
+            <li>Under court‑ordered legal hold (e.g., NYT litigation), OpenAI stores affected consumer‑tier data in a <strong>separate, locked system</strong> accessible only to a small audited legal/security team; Enterprise/Edu workspaces are excluded.<sup><a href="#s18">[18]</a></sup></li>
+            <li>For government requests, OpenAI aims to provide <strong>user notice</strong> unless prohibited; may delay notice if required.<sup><a href="#s22">[22]</a></sup></li>
+          </ul>
+        </div>
+      </div>
+      <footer class="nav"><div class="controls"><button class="btn" data-prev>◀ Prev</button><button class="btn" data-next>Next ▶</button></div><div class="slide-num"></div></footer>
+    </section>
+
+    <!-- 11. Recommendations for Moelis -->
+    <section class="slide">
+      <h2>Our recommended controls for Moelis</h2>
+      <div class="grid">
+        <div class="col-12 card">
+          <ol>
+            <li><strong>Phase‑gate connectors</strong>: keep default‑off; start with read‑only scopes to a narrow allowlist; require IdP admin‑consent workflow for any new app scopes.<sup><a href="#s2">[2]</a><a href="#s3">[3]</a><a href="#s26a">[26a]</a></sup></li>
+            <li><strong>Deploy “Project‑scoped” GPTs</strong> for sensitive workflows to prevent cross‑project context bleed; disable Memory for high‑risk users/projects.<sup><a href="#s12">[12]</a><a href="#s14">[14]</a></sup></li>
+            <li><strong>Mandate citations</strong>: use Deep Research for source‑required queries; for internal content, front your sources via the Responses API <code>file_search</code> so every answer carries verifiable citations.<sup><a href="#s25">[25]</a><a href="#s24">[24]</a></sup></li>
+            <li><strong>Two‑person rule for GPT changes</strong>: enforce via Git + PR reviews; restrict publish perms; monitor with Compliance API; alert on connector enablement and GPT updates.<sup><a href="#s23">[23]</a></sup></li>
+            <li><strong>Migration playbook</strong>: export critical assets; pilot merges; use SSO‑enforced MFA; verify via Compliance API; define rollback and support contacts.</li>
+          </ol>
+        </div>
+      </div>
+      <footer class="nav"><div class="controls"><button class="btn" data-prev>◀ Prev</button><button class="btn" data-next>Next ▶</button></div><div class="slide-num"></div></footer>
+    </section>
+
+    <!-- 12. Sources -->
+    <section class="slide">
+      <h2>Sources (official & primary)</h2>
+      <ol class="sources">
+        <li id="s1">[1] <a href="https://help.openai.com/en/articles/11487775-connectors-in-chatgpt" target="_blank" rel="noopener">Help: Connectors in ChatGPT</a>.</li>
+        <li id="s2">[2] <a href="https://help.openai.com/en/articles/10128477-chatgpt-enterprise-edu-release-notes" target="_blank" rel="noopener">Release notes: Enterprise & Edu — connectors default off (beta)</a>.</li>
+        <li id="s3">[3] <a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener">OpenAI Enterprise Privacy</a>.</li>
+        <li id="s4">[4] <a href="https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-in-connectors-enterprise-edu-and-team" target="_blank" rel="noopener">Help: Admin controls, security & compliance (Connectors)</a>.</li>
+        <li id="s5">[5] <a href="https://openai.com/index/new-tools-for-chatgpt-enterprise/" target="_blank" rel="noopener">OpenAI blog: New compliance & admin tools (customer logos incl. BCG, BBVA)</a>.</li>
+        <li id="s6">[6] <a href="https://openai.com/index/morgan-stanley/" target="_blank" rel="noopener">OpenAI case study: Morgan Stanley Assistant</a>.</li>
+        <li id="s7">[7] <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP Top‑10 for LLM Apps</a>.</li>
+        <li id="s8">[8] <a href="https://help.openai.com/en/articles/11487775-connectors-in-chatgpt" target="_blank" rel="noopener">Help: Custom connectors (MCP) availability</a>.</li>
+        <li id="s9">[9] <a href="https://help.openai.com/en/articles/8555535-gpts-chatgpt-enterprise-version" target="_blank" rel="noopener">Help: GPTs (Enterprise version)</a>.</li>
+        <li id="s10">[10] <a href="https://help.openai.com/en/articles/8798878-building-and-publishing-a-gpt" target="_blank" rel="noopener">Help: Building & publishing a GPT (admin controls)</a>.</li>
+        <li id="s11">[11] <a href="https://openai.com/index/introducing-chatgpt-enterprise/" target="_blank" rel="noopener">OpenAI blog: Introducing ChatGPT Enterprise (shared chat templates)</a>.</li>
+        <li id="s12">[12] <a href="https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt" target="_blank" rel="noopener">Help: Projects in ChatGPT (Enterprise scoping)</a>.</li>
+        <li id="s14">[14] <a href="https://help.openai.com/en/articles/8590148-memory-faq" target="_blank" rel="noopener">Help: Memory FAQ (Enterprise control)</a>.</li>
+        <li id="s15">[15] <a href="https://help.openai.com/en/articles/8265430-what-is-a-chatgpt-enterprise-workspace-how-can-i-switch-workspaces" target="_blank" rel="noopener">Help: What is an Enterprise workspace? (merge moves chats/files/GPTs)</a>.</li>
+        <li id="s17">[17] <a href="https://help.openai.com/en/articles/8983778-chat-and-file-retention-policies-in-chatgpt" target="_blank" rel="noopener">Help: Chat & file retention policies</a> and <a href="https://help.openai.com/en/articles/8555545-file-uploads-faq" target="_blank" rel="noopener">Help: File Uploads FAQ</a>.</li>
+        <li id="s18">[18] <a href="https://openai.com/index/response-to-nyt-data-demands/" target="_blank" rel="noopener">OpenAI blog: Responding to NYT data demands (legal hold)</a>.</li>
+        <li id="s19">[19] <a href="https://help.openai.com/en/articles/9903489-data-residency-for-chatgpt" target="_blank" rel="noopener">Help: Data residency for ChatGPT (regions)</a>.</li>
+        <li id="s20">[20] <a href="https://openai.com/index/introducing-data-residency-in-europe/" target="_blank" rel="noopener">OpenAI blog: Data residency in Europe</a>.</li>
+        <li id="s21">[21] <a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener">Enterprise Privacy (encryption, limited access)</a>.</li>
+        <li id="s22">[22] <a href="https://cdn.openai.com/trust-and-transparency/openai-law-enforcement-policy-v2024.07.pdf" target="_blank" rel="noopener">OpenAI Law Enforcement Policy (user notice)</a> <span class="muted">(PDF)</span>.
+          <ul class="muted" id="s22a"><li id="s22a">[22a] <a href="https://trust.openai.com/" target="_blank" rel="noopener">OpenAI Trust Portal (SOC 2)</a></li></ul>
+        </li>
+        <li id="s23">[23] <a href="https://help.openai.com/en/articles/9261474-compliance-apis-for-enterprise-customers" target="_blank" rel="noopener">Help: Compliance API for Enterprise (audit/eDiscovery)</a>.</li>
+        <li id="s24">[24] <a href="https://platform.openai.com/docs/guides/tools-file-search" target="_blank" rel="noopener">API docs: File search (Responses API)</a>.</li>
+        <li id="s25">[25] <a href="https://help.openai.com/en/articles/10500283-deep-research-faq" target="_blank" rel="noopener">Help: Deep Research FAQ (citations)</a>.</li>
+        <li id="s26">[26] <a href="https://help.openai.com/en/articles/11487775-connectors-in-chatgpt" target="_blank" rel="noopener">Help: Connectors — deep research with citations</a></li>
+        <li id="s26a">[26a] <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow" target="_blank" rel="noopener">Microsoft Entra: Admin consent workflow (IdP)</a></li>
+        <li id="s27">[27] <a href="https://help.openai.com/en/articles/9534785-configuring-sso-for-chatgpt" target="_blank" rel="noopener">Help: Configuring SSO for ChatGPT</a></li>
+        <li id="s28">[28] <a href="https://help.openai.com/en/articles/9627404-openai-chatgpt-scim-integration-faq" target="_blank" rel="noopener">Help: ChatGPT SCIM Integration FAQ</a></li>
+      </ol>
+      <div class="muted">Where client‑named usage is mentioned (e.g., BCG, BBVA, Morgan Stanley), we cite only publicly stated references from OpenAI or the firms themselves; we do <em>not</em> assert unverified connector usage.</div>
+      <footer class="nav"><div class="controls"><button class="btn" data-prev>◀ Prev</button><span class="pill">End of deck</span></div><div class="slide-num"></div></footer>
+    </section>
+  </main>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const total = document.getElementById('total');
+    total.textContent = slides.length;
+    const updateNums = () => slides.forEach((s,i)=>{
+      const n = s.querySelector('.slide-num');
+      if (n) n.textContent = `${i+1} / ${slides.length}`;
+    });
+    updateNums();
+
+    let idx = 0;
+    function show(i){
+      slides[idx].classList.remove('active');
+      idx = (i+slides.length)%slides.length;
+      slides[idx].classList.add('active');
+    }
+    document.addEventListener('keydown', (e)=>{
+      if (e.key === 'ArrowRight') show(idx+1);
+      if (e.key === 'ArrowLeft') show(idx-1);
+    });
+    document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(idx+1)));
+    document.querySelectorAll('[data-prev]').forEach(b=>b.addEventListener('click',()=>show(idx-1)));
+  </script>
+</body>
+</html>
